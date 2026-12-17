@@ -1,0 +1,14 @@
+
+id,name,licenceNumber,region,district,woreda,address,status,rejectionReason,ownerUserId
+1,Selam Pharmacy,AA-PH-1001,Addis Ababa,Bole,3,Bole Road,VERIFIED,,2
+2,Tena Pharmacy,AA-PH-1002,Addis Ababa,Bole,3,Bole Atlas,VERIFIED,,3
+3,Bethel Pharmacy,AA-PH-1003,Addis Ababa,Bole,7,Airport Road,VERIFIED,,4
+4,Arada Health Pharmacy,AA-PH-1004,Addis Ababa,Arada,1,Arada Market,VERIFIED,,5
+5,Piazza Care Pharmacy,AA-PH-1005,Addis Ababa,Arada,,Piazza Square,VERIFIED,,6
+6,Kirkos Community Pharmacy,AA-PH-1006,Addis Ababa,Kirkos,2,Kirkos Main Road,VERIFIED,,7
+7,Lideta Family Pharmacy,AA-PH-1007,Addis Ababa,Lideta,5,Lideta Road,VERIFIED,,8
+8,Yeka Hope Pharmacy,AA-PH-1008,Addis Ababa,Yeka,9,Yeka Main Road,VERIFIED,,9
+9,Gullele Green Pharmacy,AA-PH-1009,Addis Ababa,Gullele,4,Gullele Road,VERIFIED,,10
+10,Nifas Silk Pharmacy,AA-PH-1010,Addis Ababa,Nifas Silk-Lafto,6,Nifas Silk Road,PENDING,,11
+11,Kolfe Pharmacy,AA-PH-1011,Addis Ababa,Kolfe Keranio,8,Kolfe Main Road,PENDING,,12
+12,Akaky Pharmacy,AA-PH-1012,Addis Ababa,Akaky Kaliti,2,Akaky Road,REJECTED,"Licence number does not match the document provided; please correct and resubmit.",13

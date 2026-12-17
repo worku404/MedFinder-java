@@ -1,0 +1,15 @@
+
+id,role,fullName,email,passwordHash
+1,ADMIN,MedFinder Administrator,admin@medfinder.test,38Mmkx5h8NKt9erUZqOvsA==:p96nomqsjg9Q1HzMMWxgB38nUJHa1caI4ivlq9GHVzU=
+2,PHARMACIST,Pharmacist 1,pharmacist1@medfinder.test,InCh366wy0Y4li5k0r4K2Q==:JUAtacOeni2F6wVAMCR8raXai6mGIXLn14e1wGdO7tM=
+3,PHARMACIST,Pharmacist 2,pharmacist2@medfinder.test,LIfF0QLDVLC1Bz5bxdAZxw==:K++mItwrKt9hh55JfFUdXtKsbD/dvU1CDe+pK0LPcBk=
+4,PHARMACIST,Pharmacist 3,pharmacist3@medfinder.test,F5LlG0M6+7QRrux42JRRcg==:8HKKS86bLXDP4jzqsOsc+z+prJRrmFvpwfMac49x9/A=
+5,PHARMACIST,Pharmacist 4,pharmacist4@medfinder.test,4EB70JILOAkQnJQIe44pSw==:NY9lT40vQa+SvUFaza7s4s3tYApBFbakcJY6tUv/G6Y=
+6,PHARMACIST,Pharmacist 5,pharmacist5@medfinder.test,XgfvgoaA1CdwKBQjkfPWtQ==:nsGVCnIoFLFjlkmr3PzmCwj09mD6Y1N2Wk0F7v6aOho=
+7,PHARMACIST,Pharmacist 6,pharmacist6@medfinder.test,SL0tFCLlhPvnIT3lw3tWeQ==:SXvwIpOkwHOVIQMDySPLQ7DHgI8eHOVoMi5CTxKoMcw=
+8,PHARMACIST,Pharmacist 7,pharmacist7@medfinder.test,0ajhczpRSNPlcgF6KhBO+A==:4o1gPP0P0mlQ59pcCTPch7Y0bcl0OF4h2tqj7Yuxfp4=
+9,PHARMACIST,Pharmacist 8,pharmacist8@medfinder.test,MS7zo+cn3zKsKNz1W9/ZWQ==:UCh6ZE4s/GQuXm8kuzB85VFtfxsR3xrAafnH5zRvEUw=
+10,PHARMACIST,Pharmacist 9,pharmacist9@medfinder.test,yil4b0PUbBJir2nDsr/e4g==:+MX4U7oUFr+qWf6LeaJwh2lE7vIsiLLjtyrBmEh5Kfg=
+11,PHARMACIST,Pharmacist 10,pharmacist10@medfinder.test,6NRWrv1HY6s2/wR6UzW1sQ==:Ki8y4PXMk0niwA0xOv36AuBnZ3tujPcAT3rRqtKRIQE=
+12,PHARMACIST,Pharmacist 11,pharmacist11@medfinder.test,kcpRVDdg30C8QTKeVUDH1w==:176AYKEOBQE6HEQ8HEwQxJZ7J3GrW7W6o9Zoi4F/7dY=
+13,PHARMACIST,Pharmacist 12,pharmacist12@medfinder.test,CbBhL8xaqB+AwXOsISSKUw==:xh+7fwZEyF6lNPiASKScK84cKuKbuN6GYkxaZSwKSLo=

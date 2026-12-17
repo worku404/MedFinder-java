@@ -1,0 +1,42 @@
+
+id,name,category,dosageForm,strength,prescriptionRequired,active
+1,Paracetamol,Analgesic,Tablet,500mg,false,true
+2,Paracetamol,Analgesic,Syrup,120mg/5ml,false,true
+3,Ibuprofen,Analgesic,Tablet,400mg,false,true
+4,Diclofenac,Analgesic,Tablet,50mg,true,true
+5,Aspirin,Analgesic,Tablet,75mg,false,true
+6,Amoxicillin,Antibiotic,Capsule,500mg,true,true
+7,Amoxicillin,Antibiotic,Suspension,250mg/5ml,true,true
+8,Azithromycin,Antibiotic,Tablet,500mg,true,true
+9,Ciprofloxacin,Antibiotic,Tablet,500mg,true,true
+10,Metronidazole,Antibiotic,Tablet,400mg,true,true
+11,Cefixime,Antibiotic,Capsule,200mg,true,true
+12,Doxycycline,Antibiotic,Capsule,100mg,true,true
+13,Omeprazole,Gastrointestinal,Capsule,20mg,false,true
+14,Pantoprazole,Gastrointestinal,Tablet,40mg,true,true
+15,ORS,Rehydration,Powder,sachet,false,true
+16,Loperamide,Gastrointestinal,Capsule,2mg,false,true
+17,Metformin,Antidiabetic,Tablet,500mg,true,true
+18,Glibenclamide,Antidiabetic,Tablet,5mg,true,true
+19,Insulin,Antidiabetic,Injection,100IU/ml,true,true
+20,Amlodipine,Cardiovascular,Tablet,5mg,true,true
+21,Enalapril,Cardiovascular,Tablet,10mg,true,true
+22,Losartan,Cardiovascular,Tablet,50mg,true,true
+23,Atenolol,Cardiovascular,Tablet,50mg,true,true
+24,Hydrochlorothiazide,Cardiovascular,Tablet,25mg,true,true
+25,Salbutamol,Respiratory,Inhaler,100mcg,false,true
+26,Montelukast,Respiratory,Tablet,10mg,true,true
+27,Cetirizine,Antihistamine,Tablet,10mg,false,true
+28,Loratadine,Antihistamine,Tablet,10mg,false,true
+29,Diphenhydramine,Antihistamine,Syrup,12.5mg/5ml,false,true
+30,Ferrous Sulfate,Supplement,Tablet,200mg,false,true
+31,Folic Acid,Supplement,Tablet,5mg,false,true
+32,Vitamin C,Supplement,Tablet,500mg,false,true
+33,Vitamin D3,Supplement,Capsule,1000IU,false,true
+34,Calcium Carbonate,Supplement,Tablet,500mg,false,true
+35,Hydrocortisone,Dermatological,Cream,1%,false,true
+36,Clotrimazole,Dermatological,Cream,1%,false,true
+37,Miconazole,Dermatological,Cream,2%,false,true
+38,Betamethasone,Dermatological,Cream,0.1%,true,true
+39,Chloramphenicol,Antibiotic,Eye drops,0.5%,true,true
+40,Amoxicillin-Clavulanate,Antibiotic,Tablet,625mg,true,false
