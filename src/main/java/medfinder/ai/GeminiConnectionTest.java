@@ -21,7 +21,7 @@ public class GeminiConnectionTest {
         String model = resolveSetting(MODEL_ENV_VAR, DEFAULT_MODEL);
         if (apiKey.isBlank()) {
             System.out.println("No API key found.");
-            System.out.println("Get one at https://aistudio.google.com/apikey (it starts with AIza...)");
+            System.out.println("Get one at https://aistudio.google.com/apikey");
             System.out.println("Then copy .env.example to .env and put your key there, or set " + ENV_VAR + ".");
             return;
         }
