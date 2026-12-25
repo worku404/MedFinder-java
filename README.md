@@ -7,7 +7,7 @@ It is an Object-Oriented Programming course project built by a five-person team.
 > **Status (12 Dec 2026):** foundation through T13 is merged; 47 unit tests pass. The console application is still a placeholder, and remaining tasks are scheduled for 13–28 Dec. Progress demonstration: 17 Dec afternoon (show completed work only). Final project completion: 31 Dec; code-complete target: 28 Dec.
 
 ## Requirements
-
+        
 - **Java 17 or later** (`java -version`)
 - **Maven 3.8 or later** (`mvn -v`)
 
