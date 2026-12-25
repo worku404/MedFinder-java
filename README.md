@@ -8,7 +8,7 @@ It is an Object-Oriented Programming course project built by a five-person team.
 
 ## Requirements
         
-- **Java 17 or later** (`java -version`)
+- **Java 17 or later** (`java -version`)  
 - **Maven 3.8 or later** (`mvn -v`)
 
 ### Quick Maven Installation (if not already installed)
