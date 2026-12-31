@@ -4,7 +4,7 @@ MedFinder is a Java **command-line** application for Addis Ababa. It helps a pat
 
 It is an Object-Oriented Programming course project built by a five-person team.
 
-> **Status (12 Dec 2026):** foundation through T13 is merged; 47 unit tests pass. The console application is still a placeholder, and remaining tasks are scheduled for 13–28 Dec. Progress demonstration: 17 Dec afternoon (show completed work only). Final project completion: 31 Dec; code-complete target: 28 Dec.
+> **Status (28 Dec 2026):** the current working copy includes the application startup, CSV seeding, service wiring, and customer, pharmacist, administrator, and AI menus. Run `mvn clean test` for local verification. Cross-computer acceptance testing, live AI verification, release review, and presentation rehearsal still require the team.
 
 ## Requirements
         
@@ -42,7 +42,47 @@ Run these commands in the project root.
 | Build the runnable file   | `mvn clean package`              |
 | Run the application       | `java -jar target/medfinder.jar` |
 
-`mvn clean package` builds one runnable `target/medfinder.jar` that contains Gson. Until task T21 the program only prints a placeholder line.
+`mvn clean package` builds one runnable `target/medfinder.jar` that contains Gson. Start it from the project root so it can find `config/config.properties` and the default `data/` directory.
+
+## Settings and AI mode
+
+The application works without a local settings file by using documented defaults. To customize settings, copy `config/config.properties.example` to `config/config.properties` only if you do not already have a local file:
+
+```powershell
+if (-not (Test-Path config/config.properties)) { Copy-Item config/config.properties.example config/config.properties }
+```
+
+```bash
+test -f config/config.properties || cp config/config.properties.example config/config.properties
+```
+
+Environment variables override the settings file. AI mode is optional; set `MEDFINDER_AI_KEY` locally to enable the configured Gemini provider. Never put a real key in the example file, source code, a commit, or a message. Without a key, normal search remains available and the AI menu reports that it is not configured.
+
+## Demonstration accounts
+
+The bundled seed data includes these accounts:
+
+| Role | Email | Password |
+|---|---|---|
+| Administrator | `admin@medfinder.test` | `Admin@2026` |
+| Pharmacist 1 | `pharmacist1@medfinder.test` | `Demo@2026` |
+| Pharmacist 2–12 | `pharmacistN@medfinder.test` (`N` = 2–12) | `Demo@2026` |
+
+These are fictional classroom accounts. Passwords in `users.csv` are salted hashes, not these plain-text values.
+
+## Resetting working data
+
+Close MedFinder first. Resetting deletes locally registered accounts, pharmacy changes, and stock changes; the next run recreates data from the bundled samples.
+
+```powershell
+Remove-Item -Recurse -Force data
+```
+
+```bash
+rm -rf data
+```
+
+If `data.directory` is changed in the settings file, delete that configured directory instead. Keep the local settings file and any API key separate from the reset.
 
 ## Project layout
 
@@ -54,10 +94,18 @@ docs/                    Requirements, design, architecture, plan, team responsi
 src/main/java/medfinder/ Production code (packages: config, model, exception, logic,
                          repository, repository.file, service, ai, console)
 src/main/resources/      seed/ (sample CSV data) and ai/ (LLM instructions)
-src/test/java/medfinder/ Unit tests (local helpers only)
+src/test/java/medfinder/ Automated JUnit tests
 ```
 
 The full layout, package dependency rules and class catalogue are in `docs/03-architecture-and-folder-structure.md`.
+
+## Project guides
+
+- [User manual](docs/user-manual.md)
+- [Acceptance-test worksheet](docs/test-cases.md) — manual actual results remain blank until executed.
+- [Presentation outline](docs/presentation-outline.md)
+- [Demonstration script](docs/demo-script.md)
+- [Current implementation state](docs/current-state.md)
 
 ## Team workflow (branch rules)
 

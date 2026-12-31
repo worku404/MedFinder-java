@@ -20,19 +20,23 @@ public class FileMedicineRepository
     private final List<Medicine> medicines;
 
     public FileMedicineRepository() {
-        this(Paths.get("src/main/resources/seed/medicines.csv"));
+        this(Paths.get("src/main/resources/seed/medicines.csv"), new CsvFile());
     }
 
     public FileMedicineRepository(Path filePath) {
-        if (filePath == null) {
+        this(filePath, new CsvFile());
+    }
+
+    public FileMedicineRepository(Path filePath, CsvFile csvFile) {
+        if (filePath == null || csvFile == null) {
             throw new IllegalArgumentException(
-                    "Medicine CSV file path cannot be null.");
+                    "Medicine path and CsvFile must not be null.");
         }
 
         this.filePath = filePath;
 
         try {
-            this.medicines = mapAll(new CsvFile().read(filePath));
+            this.medicines = mapAll(csvFile.read(filePath));
         } catch (IOException e) {
             throw new DataStorageException(
                     "Unable to read medicine CSV file: " + filePath, e);
@@ -56,13 +60,22 @@ public class FileMedicineRepository
                     row.get("category").trim(),
                     row.get("dosageForm").trim(),
                     row.get("strength").trim(),
-                    Boolean.parseBoolean(row.get("prescriptionRequired").trim()),
-                    Boolean.parseBoolean(row.get("active").trim())
+                    parseBoolean(row.get("prescriptionRequired"), "prescriptionRequired"),
+                    parseBoolean(row.get("active"), "active")
             );
         } catch (RuntimeException e) {
             throw new DataStorageException(
                     "Invalid medicine CSV row: " + row, e);
         }
+    }
+
+    private boolean parseBoolean(String value, String column) {
+        if (value == null || !(value.trim().equalsIgnoreCase("true")
+                || value.trim().equalsIgnoreCase("false"))) {
+            throw new IllegalArgumentException(
+                    "Invalid boolean value for " + column + ".");
+        }
+        return Boolean.parseBoolean(value.trim());
     }
 
     @Override
