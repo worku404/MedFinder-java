@@ -11,6 +11,7 @@ import java.util.Scanner;
 public class ConsoleHelper implements AutoCloseable {
 
     private final Scanner scanner;
+    private boolean inputClosed;
 
     /**
      * Creates a ConsoleHelper using the supplied Scanner.
@@ -242,10 +243,16 @@ public class ConsoleHelper implements AutoCloseable {
      */
     private String readLine() {
         if (!scanner.hasNextLine()) {
-            throw new IllegalStateException("No more input available.");
+            inputClosed = true;
+            throw new InputClosedException();
         }
 
         return scanner.nextLine();
+    }
+
+    /** @return true after the input stream has reached end-of-file */
+    public boolean isInputClosed() {
+        return inputClosed;
     }
 
     /**
@@ -254,6 +261,15 @@ public class ConsoleHelper implements AutoCloseable {
     @Override
     public void close() {
         scanner.close();
+    }
+
+    /** Signals normal end-of-input so menus can stop without looping. */
+    public static final class InputClosedException extends RuntimeException {
+        private static final long serialVersionUID = 1L;
+
+        private InputClosedException() {
+            super("No more input available.");
+        }
     }
 }
 

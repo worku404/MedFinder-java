@@ -1,0 +1,13 @@
+# Copy this file to config/config.properties for local settings.
+# Environment values override these settings. Use MEDFINDER_AI_KEY for the key.
+
+data.directory=data
+time.zone=Africa/Addis_Ababa
+app.debug=false
+ai.enabled=true
+ai.endpoint=https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={apiKey}
+ai.model=gemini-flash-lite-latest
+ai.timeoutSeconds=15
+ai.apiKey=
+location.activeRegion=Addis Ababa
+location.districtLabel=Sub-city

@@ -41,7 +41,8 @@ public class PharmacyServiceTest {
 
         session = new Session();
         authService = new AuthService(userRepository, session);
-        localityService = new LocalityService(localityRepository);
+        localityService = new LocalityService(
+                localityRepository, "Addis Ababa", "Sub-city");
 
         pharmacyService = new PharmacyService(
                 pharmacyRepository, authService, localityService);

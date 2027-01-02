@@ -4,111 +4,125 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import medfinder.config.AppConfig;
 import medfinder.exception.ValidationException;
 import medfinder.logic.TextSimilarity;
 import medfinder.model.Location;
 import medfinder.repository.LocalityRepository;
 
-/**
- * Provides locality information and validates sub-city names.
- */
+/** Lists, validates and matches sub-cities in the configured active region. */
 public class LocalityService {
-
-    private static final String DEFAULT_REGION = "Addis Ababa";
-    private static final String DEFAULT_DISTRICT_LABEL = "Sub-city";
-    private static final double MATCH_THRESHOLD = 0.6;
 
     private final LocalityRepository localityRepository;
     private final String activeRegion;
     private final String districtLabel;
 
-    public LocalityService(LocalityRepository localityRepository) {
-        this(localityRepository, DEFAULT_REGION, DEFAULT_DISTRICT_LABEL);
-    }
-
-    public LocalityService(
-            LocalityRepository localityRepository,
-            String activeRegion,
-            String districtLabel) {
-
+    /**
+     * Creates the service using the locality repository and settings values.
+     *
+     * @param localityRepository source of official region and district names
+     * @param activeRegion configured region to serve
+     * @param districtLabel user-facing label for a district
+     */
+    public LocalityService(LocalityRepository localityRepository,
+            String activeRegion, String districtLabel) {
         if (localityRepository == null) {
             throw new IllegalArgumentException(
-                    "LocalityRepository cannot be null.");
+                    "LocalityRepository must not be null.");
+        }
+        if (activeRegion == null || activeRegion.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Active region must not be empty.");
+        }
+        if (districtLabel == null || districtLabel.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "District label must not be empty.");
         }
 
         this.localityRepository = localityRepository;
-        this.activeRegion = activeRegion == null || activeRegion.trim().isEmpty()
-                ? DEFAULT_REGION : activeRegion.trim();
-        this.districtLabel = districtLabel == null || districtLabel.trim().isEmpty()
-                ? DEFAULT_DISTRICT_LABEL : districtLabel.trim();
+        this.activeRegion = activeRegion.trim();
+        this.districtLabel = districtLabel.trim();
     }
 
+    /** @return the configured region */
     public String activeRegion() {
         return activeRegion;
     }
 
+    /**
+     * Returns the sub-cities of the active region in alphabetical order.
+     *
+     * @return a new sorted list; never null
+     */
+    public List<String> districts() {
+        List<String> districts = localityRepository.findDistricts(activeRegion);
+        if (districts == null) {
+            return new ArrayList<>();
+        }
+
+        List<String> sortedDistricts = new ArrayList<>(districts);
+        Collections.sort(sortedDistricts, String.CASE_INSENSITIVE_ORDER);
+        return sortedDistricts;
+    }
+
+    /** @return the configured user-facing district label */
     public String districtLabel() {
         return districtLabel;
     }
 
-    public List<String> districts() {
-        List<String> result =
-                new ArrayList<>(localityRepository.findDistricts(activeRegion));
-        result.sort(String.CASE_INSENSITIVE_ORDER);
-        return Collections.unmodifiableList(result);
-    }
-
+    /**
+     * Builds a Location using the official district spelling.
+     *
+     * @param district supplied district name
+     * @return the location in the active region
+     * @throws ValidationException if the district is unknown
+     */
     public Location toLocation(String district) {
         if (district == null || district.trim().isEmpty()) {
-            throw new ValidationException(districtLabel + " must not be empty.");
+            throw new ValidationException("Choose a valid sub-city.");
         }
 
-        for (String available : districts()) {
-            if (available.equalsIgnoreCase(district.trim())) {
-                return new Location(activeRegion, available);
+        String normalizedDistrict = TextSimilarity.normalize(district);
+        for (String officialDistrict : districts()) {
+            if (TextSimilarity.normalize(officialDistrict)
+                    .equals(normalizedDistrict)) {
+                return new Location(activeRegion, officialDistrict);
             }
         }
 
         throw new ValidationException(
-                "Invalid " + districtLabel.toLowerCase() + ": " + district.trim());
+                "Unknown sub-city: " + district.trim());
     }
 
+    /**
+     * Resolves an AI-provided district spelling to an official district name.
+     *
+     * @param text possible district name
+     * @return official district name, or null when no close match exists
+     */
     public String matchDistrict(String text) {
-        String normalized = TextSimilarity.normalize(text);
-
-        if (normalized.isEmpty()) {
+        String normalizedText = TextSimilarity.normalize(text);
+        if (normalizedText.isEmpty()) {
             return null;
         }
 
-        List<String> available = districts();
-
-        for (String district : available) {
-            if (TextSimilarity.normalize(district).equals(normalized)) {
+        List<String> officialDistricts = districts();
+        for (String district : officialDistricts) {
+            if (TextSimilarity.normalize(district).equals(normalizedText)) {
                 return district;
             }
         }
 
         String bestMatch = null;
-        double bestScore = -1.0;
-
-        for (String district : available) {
-            String candidate = TextSimilarity.normalize(district);
-            int longerLength = Math.max(normalized.length(), candidate.length());
-
-            if (longerLength == 0) {
-                continue;
-            }
-
-            double score = 1.0
-                    - (double) TextSimilarity.distance(normalized, candidate)
-                    / longerLength;
-
-            if (score > bestScore) {
-                bestScore = score;
+        double bestRelevance = 0.0;
+        for (String district : officialDistricts) {
+            double relevance = TextSimilarity.relevance(text, district);
+            if (relevance >= AppConfig.MATCH_THRESHOLD
+                    && relevance > bestRelevance) {
                 bestMatch = district;
+                bestRelevance = relevance;
             }
         }
-
-        return bestScore >= MATCH_THRESHOLD ? bestMatch : null;
+        return bestMatch;
     }
 }

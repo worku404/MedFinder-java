@@ -1,20 +1,29 @@
 package medfinder;
 
-/**
- * Entry point of MedFinder.
- *
- * <p>PLACEHOLDER (task T02): it only proves that the packaged jar starts.
- * Task T21 replaces this class with the real start-up: create
- * {@code AppContext}, run {@code StartMenu} inside {@code try ... finally}.
- */
-public class Main {
+import java.util.Scanner;
 
-    /**
-     * Starts the program. In this placeholder version it prints one line.
-     *
-     * @param args command-line arguments (not used)
-     */
+import medfinder.console.ConsoleHelper;
+import medfinder.exception.MedFinderException;
+
+/** Starts MedFinder and always closes its console input. */
+public final class Main {
+
+    private Main() {
+    }
+
+    /** Creates the application context and runs the start menu. */
     public static void main(String[] args) {
-        System.out.println("MedFinder placeholder: the project builds and starts.");
+        ConsoleHelper consoleHelper = new ConsoleHelper(new Scanner(System.in));
+        try {
+            AppContext appContext = new AppContext(consoleHelper);
+            appContext.startMenu().run();
+        } catch (MedFinderException e) {
+            System.out.println(e.getMessage());
+        } catch (RuntimeException e) {
+            System.out.println("MedFinder could not start: " + e.getMessage());
+        } finally {
+            System.out.println("Goodbye.");
+            consoleHelper.close();
+        }
     }
 }

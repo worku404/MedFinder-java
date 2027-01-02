@@ -148,9 +148,15 @@ public class FileStockRepository
     public void delete(int pharmacyId, int medicineId) {
         List<StockRecord> updated = new ArrayList<>(stockRecords);
 
-        boolean removed = updated.removeIf(record ->
-                record.getPharmacyId() == pharmacyId
-                && record.getMedicineId() == medicineId);
+        boolean removed = false;
+        for (int index = updated.size() - 1; index >= 0; index--) {
+            StockRecord record = updated.get(index);
+            if (record.getPharmacyId() == pharmacyId
+                    && record.getMedicineId() == medicineId) {
+                updated.remove(index);
+                removed = true;
+            }
+        }
 
         if (removed) {
             writeStockRecords(updated);

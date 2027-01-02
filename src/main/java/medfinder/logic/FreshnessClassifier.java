@@ -3,6 +3,9 @@ package medfinder.logic;
 import java.time.Duration;
 import java.time.Instant;
 
+import static medfinder.config.AppConfig.AGING_HOURS;
+import static medfinder.config.AppConfig.FRESH_HOURS;
+
 import medfinder.exception.ValidationException;
 import medfinder.model.Freshness;
 
@@ -12,10 +15,6 @@ import medfinder.model.Freshness;
  */
 public class FreshnessClassifier {
 
-    // TODO: replace with "import static medfinder.config.AppConfig.FRESH_HOURS / AGING_HOURS"
-    // once P2 delivers AppConfig (21 Nov). Kept here so the project compiles before then.
-    private static final long FRESH_HOURS = 12;
-    private static final long AGING_HOURS = 48;
 
     private FreshnessClassifier() {
     }

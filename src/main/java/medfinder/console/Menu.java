@@ -47,6 +47,9 @@ public abstract class Menu {
                 int choice = consoleHelper.readInt("Enter your choice: ");
                 keepRunning = handle(choice);
 
+            } catch (ConsoleHelper.InputClosedException e) {
+                keepRunning = false;
+
             } catch (ValidationException e) {
                 System.out.println("Please check: " + e.getMessage());
 
@@ -62,7 +65,7 @@ public abstract class Menu {
                 }
             }
 
-        } while (keepRunning);
+        } while (keepRunning && !consoleHelper.isInputClosed());
     }
 
     /**
