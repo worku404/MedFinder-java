@@ -23,7 +23,8 @@ class AiAssistantServiceTest {
             throws IOException {
         FakeLlmClient client = new FakeLlmClient(
                 "{\"intent\":\"SEARCH\",\"keywords\":[\"Amoxicillin\"],"
-                        + "\"subCity\":\"Bole\"}");
+                        + "\"subCity\":\"Bole\","
+                        + "\"message\":\"I will search near Bole.\"}");
         AiAssistantService service = service(true, "test-key", client);
 
         assertTrue(service.isConfigured());
@@ -32,22 +33,25 @@ class AiAssistantServiceTest {
         assertEquals(AiOutcome.Kind.SEARCH, outcome.kind());
         assertEquals("Amoxicillin", outcome.keywords().get(0));
         assertEquals("Bole", outcome.subCity());
+        assertEquals("I will search near Bole.", outcome.message());
         assertEquals(1, client.callCount());
         assertEquals("Find amoxicillin in Bole", client.lastUserText());
-        assertTrue(client.lastSystemPrompt().contains("medicine-request interpreter"));
+        assertTrue(client.lastSystemPrompt().contains("medicine-search assistant"));
     }
 
     @Test
     void serviceReturnsUnsupportedForUnsupportedIntent() throws IOException {
         FakeLlmClient client = new FakeLlmClient(
                 "{\"intent\":\"UNSUPPORTED\",\"keywords\":[],"
-                        + "\"subCity\":null}");
+                        + "\"subCity\":null,"
+                        + "\"message\":\"I cannot provide medical advice.\"}");
         AiAssistantService service = service(true, "test-key", client);
 
         AiOutcome outcome = service.interpret("What is this medicine used for?");
 
         assertEquals(AiOutcome.Kind.UNSUPPORTED, outcome.kind());
         assertTrue(outcome.keywords().isEmpty());
+        assertEquals("I cannot provide medical advice.", outcome.message());
     }
 
     @Test

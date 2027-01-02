@@ -18,12 +18,14 @@ class AiContractsTest {
     @Test
     void searchOutcomeDefensivelyCopiesItsKeywords() {
         List<String> original = new ArrayList<>(Arrays.asList("Amoxicillin"));
-        AiOutcome outcome = AiOutcome.search(original, "Bole");
+        AiOutcome outcome = AiOutcome.search(
+                original, "Bole", "I will look for Amoxicillin in Bole.");
         original.add("Paracetamol");
 
         assertEquals(AiOutcome.Kind.SEARCH, outcome.kind());
         assertEquals(Arrays.asList("Amoxicillin"), outcome.keywords());
         assertEquals("Bole", outcome.subCity());
+        assertEquals("I will look for Amoxicillin in Bole.", outcome.message());
         assertNull(outcome.notice());
 
         try {
@@ -36,11 +38,14 @@ class AiContractsTest {
 
     @Test
     void unsupportedOutcomeHasNoKeywordsOrSubCity() {
-        AiOutcome outcome = AiOutcome.unsupported();
+        AiOutcome outcome = AiOutcome.unsupported(
+                "Hello! I can help you search for medicines.");
 
         assertEquals(AiOutcome.Kind.UNSUPPORTED, outcome.kind());
         assertTrue(outcome.keywords().isEmpty());
         assertNull(outcome.subCity());
+        assertEquals("Hello! I can help you search for medicines.",
+                outcome.message());
         assertNull(outcome.notice());
     }
 
@@ -53,6 +58,7 @@ class AiContractsTest {
         assertEquals(Arrays.asList("amoxcillin"), outcome.keywords());
         assertEquals("AI is not available right now", outcome.notice());
         assertNull(outcome.subCity());
+        assertNull(outcome.message());
     }
 
     @Test

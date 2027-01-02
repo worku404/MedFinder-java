@@ -12,9 +12,6 @@ import medfinder.service.Session;
 /** Interprets customer requests with AI, then delegates searches to MedFinder. */
 public final class AiModeMenu extends Menu {
 
-    private static final String UNSUPPORTED_MESSAGE =
-            "AI mode only finds medicines in pharmacies. For questions about "
-                    + "doses or treatment, please ask a pharmacist or doctor.";
 
     private final AiAssistantService aiAssistantService;
     private final SearchService searchService;
@@ -78,7 +75,7 @@ public final class AiModeMenu extends Menu {
         if (outcome.kind() == AiOutcome.Kind.SEARCH) {
             runInterpretedSearch(outcome);
         } else if (outcome.kind() == AiOutcome.Kind.UNSUPPORTED) {
-            System.out.println(UNSUPPORTED_MESSAGE);
+            System.out.println(outcome.message());
         } else {
             System.out.println(outcome.notice());
             List<medfinder.model.SearchResult> results = searchService.searchByName(
@@ -89,6 +86,7 @@ public final class AiModeMenu extends Menu {
     }
 
     private void runInterpretedSearch(AiOutcome outcome) {
+        System.out.println(outcome.message());
         System.out.println("Understood medicine names: "
                 + joinKeywords(outcome.keywords()));
 

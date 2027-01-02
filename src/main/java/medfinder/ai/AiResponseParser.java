@@ -36,15 +36,16 @@ public final class AiResponseParser {
             JsonObject root = rootElement.getAsJsonObject();
             String intent = requiredString(root, "intent").trim();
             String subCity = readSubCity(root);
+            String message = readMessage(root);
             if ("UNSUPPORTED".equals(intent)) {
-                return AiOutcome.unsupported();
+                return AiOutcome.unsupported(message);
             }
             if (!"SEARCH".equals(intent)) {
                 throw invalidResponse();
             }
 
             List<String> keywords = readKeywords(root);
-            return AiOutcome.search(keywords, subCity);
+            return AiOutcome.search(keywords, subCity, message);
         } catch (JsonParseException | IllegalStateException e) {
             throw new AiServiceException(
                     "The AI response was not valid search JSON.", e);
@@ -94,6 +95,15 @@ public final class AiResponseParser {
             throw invalidResponse();
         }
         return subCity;
+    }
+
+    private String readMessage(JsonObject object) {
+        String message = requiredString(object, "message").trim();
+        if (message.isEmpty()
+                || message.length() > AiOutcome.MAX_MESSAGE_LENGTH) {
+            throw invalidResponse();
+        }
+        return message;
     }
 
     private List<String> readKeywords(JsonObject object) {

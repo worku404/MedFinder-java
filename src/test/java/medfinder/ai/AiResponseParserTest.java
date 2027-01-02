@@ -19,17 +19,20 @@ class AiResponseParserTest {
     void parsesSearchWithSubCityAndTrimsValues() {
         AiOutcome outcome = parser.parse(
                 "{\"intent\":\"SEARCH\",\"keywords\":[\" Amoxicillin \"],"
-                        + "\"subCity\":\" Bole \"}");
+                        + "\"subCity\":\" Bole \","
+                        + "\"message\":\" I will search in Bole. \"}");
 
         assertEquals(AiOutcome.Kind.SEARCH, outcome.kind());
         assertEquals(Arrays.asList("Amoxicillin"), outcome.keywords());
         assertEquals("Bole", outcome.subCity());
+        assertEquals("I will search in Bole.", outcome.message());
     }
 
     @Test
     void parsesSearchWithoutSubCity() {
         AiOutcome outcome = parser.parse(
-                "{\"intent\":\"SEARCH\",\"keywords\":[\"Paracetamol\"]}");
+                "{\"intent\":\"SEARCH\",\"keywords\":[\"Paracetamol\"],"
+                        + "\"message\":\"I will look for Paracetamol.\"}");
 
         assertEquals(AiOutcome.Kind.SEARCH, outcome.kind());
         assertEquals(Arrays.asList("Paracetamol"), outcome.keywords());
@@ -37,21 +40,24 @@ class AiResponseParserTest {
     }
 
     @Test
-    void parsesUnsupportedIntentWithoutShowingProviderText() {
+    void parsesUnsupportedIntentAndItsMessage() {
         AiOutcome outcome = parser.parse(
                 "{\"intent\":\"UNSUPPORTED\",\"keywords\":[],"
-                        + "\"subCity\":null}");
+                        + "\"subCity\":null,"
+                        + "\"message\":\"Hello! I can help find medicines.\"}");
 
         assertEquals(AiOutcome.Kind.UNSUPPORTED, outcome.kind());
         assertTrue(outcome.keywords().isEmpty());
         assertNull(outcome.subCity());
+        assertEquals("Hello! I can help find medicines.", outcome.message());
     }
 
     @Test
     void removesJsonCodeFenceBeforeParsing() {
         AiOutcome outcome = parser.parse(
                 "```json\n{\"intent\":\"SEARCH\","
-                        + "\"keywords\":[\"Ibuprofen\"],\"subCity\":null}\n```");
+                        + "\"keywords\":[\"Ibuprofen\"],\"subCity\":null,"
+                        + "\"message\":\"I will search for Ibuprofen.\"}\n```");
 
         assertEquals(Arrays.asList("Ibuprofen"), outcome.keywords());
     }
@@ -60,7 +66,8 @@ class AiResponseParserTest {
     void dropsKeywordsAfterTheFifth() {
         AiOutcome outcome = parser.parse(
                 "{\"intent\":\"SEARCH\",\"keywords\":["
-                        + "\"one\",\"two\",\"three\",\"four\",\"five\",\"six\"]}");
+                        + "\"one\",\"two\",\"three\",\"four\",\"five\",\"six\"],"
+                        + "\"message\":\"I will search for these medicines.\"}");
 
         assertEquals(Arrays.asList("one", "two", "three", "four", "five"),
                 outcome.keywords());
@@ -69,7 +76,8 @@ class AiResponseParserTest {
     @Test
     void rejectsInvalidJsonAndMissingSearchKeywords() {
         expectAiFailure("not json");
-        expectAiFailure("{\"intent\":\"SEARCH\"}");
+        expectAiFailure("{\"intent\":\"SEARCH\","
+                + "\"message\":\"I will search.\"}");
     }
 
     @Test
@@ -77,9 +85,19 @@ class AiResponseParserTest {
         String longKeyword = repeat("x", 61);
         String longSubCity = repeat("y", 41);
         expectAiFailure("{\"intent\":\"SEARCH\",\"keywords\":[\""
-                + longKeyword + "\"]}");
+                + longKeyword + "\"],\"message\":\"I will search.\"}");
         expectAiFailure("{\"intent\":\"SEARCH\",\"keywords\":[\"medicine\"],"
-                + "\"subCity\":\"" + longSubCity + "\"}");
+                + "\"subCity\":\"" + longSubCity + "\","
+                + "\"message\":\"I will search.\"}");
+    }
+
+    @Test
+    void rejectsMissingBlankAndOversizedMessages() {
+        expectAiFailure("{\"intent\":\"SEARCH\",\"keywords\":[\"medicine\"]}");
+        expectAiFailure("{\"intent\":\"SEARCH\",\"keywords\":[\"medicine\"],"
+                + "\"message\":\"  \"}");
+        expectAiFailure("{\"intent\":\"UNSUPPORTED\",\"keywords\":[],"
+                + "\"message\":\"" + repeat("x", 241) + "\"}");
     }
 
     private void expectAiFailure(String response) {

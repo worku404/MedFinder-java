@@ -217,7 +217,7 @@ The important point is that `SearchService` depends on repository **interfaces**
 
 ### Present in the current working tree
 
-The current local source includes the application configuration and composition root, seed-data copying, CSV repositories, services, customer/pharmacist/administrator/AI menus, and a real `Main` startup. The seed copier converts the sample stock `ageHours` into confirmation timestamps when initializing working data. The AI interpretation chain and local stub-based tests are also present.
+The current local source includes the application configuration and composition root, seed-data copying, CSV repositories, services, customer/pharmacist/administrator/AI menus, and a real `Main` startup. The seed copier converts the sample stock `ageHours` into confirmation timestamps when initializing working data. The AI interpretation contract now includes a short `message` for friendly acknowledgements, greetings, MedFinder capability questions, and brief refusals; medicine search still uses validated keywords and sub-city data.
 
 Documentation now includes an acceptance-test worksheet, user manual, presentation outline, and demonstration script. The acceptance worksheet has blank actual-result fields; it is not evidence that the manual acceptance scenarios have passed.
 
@@ -233,8 +233,10 @@ Documentation now includes an acceptance-test worksheet, user manual, presentati
 
 ## 7. Current branch and validation notes
 
-- Current checked-out branch: `main`. The local working tree contains uncommitted modifications and untracked implementation, test, configuration, and documentation files; GitHub does not receive them until they are committed and pushed.
-- `mvn -Dtest=MenuTest test`: 2 regression tests passed. They verify that a menu is displayed before waiting for interactive input and that EOF exits the menu cleanly.
-- `mvn clean package`: 118 tests passed, 0 failures, 0 errors; packaging created the runnable `target/medfinder.jar`. Maven Shade reported an overlapping manifest resource warning; packaging still completed successfully.
-- Smoke test: launched the jar with a new isolated data directory, verified that all five bundled CSV files were copied, ran an anonymous typo search for `amoxcillin`, observed results with freshness labels, and removed the temporary directory.
+- Current checked-out branch: `feature/preserve-local-work`. The current AI-message and test updates are uncommitted; GitHub does not receive them until they are committed and pushed.
+- `mvn -Dtest=MenuTest test`: 2 menu regression tests passed.
+- `mvn -Dtest=AiContractsTest,AiResponseParserTest,AiAssistantServiceTest test`: 17 focused AI tests passed.
+- `mvn test`: 135 tests passed, 0 failures, 0 errors (31 Dec 2026).
+- The latest `mvn clean package` attempt stopped in the Maven clean phase because Windows could not delete `target/medfinder.jar`. The AI-message changes are tested but not yet packaged into a refreshed jar; close any running MedFinder process and rerun the package command.
+- An earlier packaged-jar smoke test verified seed copying and anonymous typo search. It predates the new AI-message contract.
 - No full manual acceptance run, real AI provider request, clean-clone check, cross-computer test, or presentation rehearsal is claimed here.

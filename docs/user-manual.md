@@ -53,7 +53,7 @@ Choose **Browse medicine catalogue** to see active medicines and their strength,
 
 Choose **AI mode**, then interpret a request in ordinary language, for example: `I need amoxicillin and paracetamol, I live in Bole`.
 
-AI mode extracts medicine names and may identify a sub-city; MedFinder then performs its own normal searches. It does not answer dosage, diagnosis, treatment, or general medical questions. If the provider is unavailable, the application may fall back to ordinary search. If AI is not configured, choose normal search instead.
+AI mode can respond briefly to greetings and basic questions about MedFinder, and can give a friendly acknowledgement when it interprets a medicine-search request. For a search, it extracts medicine names and may identify a sub-city; MedFinder then performs its normal search and shows the results. The prompt directs it to refuse dosage, diagnosis, treatment, and other medical-advice requests. Generated replies are not guaranteed to be error-free; do not rely on them for medical decisions. If the provider is unavailable, the application may fall back to ordinary search. If AI is not configured, choose normal search instead.
 
 AI mode requires an API key and network access. Set `MEDFINDER_AI_KEY` in the local process environment; never put a real key into source control, a shared example settings file, screenshots, or public messages. The default provider/model settings are in `config/config.properties.example`.
 
